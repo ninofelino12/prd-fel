@@ -178,6 +178,12 @@ func handleCommand(r *Runner, line string) {
 		fmt.Println()
 		if err != nil {
 			fmt.Println("Error:", err)
+			if strings.Contains(err.Error(), "401") {
+				fmt.Println("Hint: periksa OPENROUTER_API_KEY di .env.")
+			}
+			if strings.Contains(err.Error(), "402") {
+				fmt.Println("Hint: tambah kredit OpenRouter atau turunkan max_tokens.")
+			}
 		}
 	}
 }
@@ -227,6 +233,12 @@ func runTask(r *Runner, t *prd.Task) {
 	fmt.Println("--- selesai ---")
 	if err != nil {
 		fmt.Println("Error:", err)
+		if strings.Contains(err.Error(), "401") {
+			fmt.Println("Hint: periksa OPENROUTER_API_KEY di .env.")
+		}
+		if strings.Contains(err.Error(), "402") {
+			fmt.Println("Hint: tambah kredit OpenRouter atau turunkan max_tokens.")
+		}
 		r.Store.Update(t.ID, prd.StatusFailed, err.Error(), nil)
 		_ = r.Store.Save()
 		return
