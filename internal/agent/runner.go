@@ -312,6 +312,7 @@ func runAll(r *Runner) {
 	if err := r.WS.Write("build.sh", script); err != nil {
 		fmt.Println("Gagal membuat build script:", err)
 	} else {
+		_ = os.Chmod(filepath.Join(mustWd(), "build.sh"), 0755)
 		fmt.Println("Build script dibuat: build.sh")
 	}
 }
