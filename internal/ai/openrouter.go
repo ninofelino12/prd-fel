@@ -43,7 +43,7 @@ type chatRequest struct {
 func (c *Client) SetModel(m string) { c.Model = m }
 
 func (c *Client) Chat(ctx context.Context, messages []Message, onToken func(string)) (string, error) {
-	body := chatRequest{Model: c.Model, Messages: messages, Stream: true, MaxTokens: 8192}
+	body := chatRequest{Model: c.Model, Messages: messages, Stream: true, MaxTokens: 4096}
 	b, _ := json.Marshal(body)
 	req, err := http.NewRequestWithContext(ctx, "POST", c.BaseURL+"/chat/completions", bytes.NewReader(b))
 	if err != nil {
