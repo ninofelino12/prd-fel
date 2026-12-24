@@ -198,10 +198,10 @@ func runNext(r *Runner) {
 		fmt.Println("Tidak ada task pending. Selesai?")
 		return
 	}
-	runTask(r, t)
+	runTask(r, t, false)
 }
 
-func runTask(r *Runner, t *prd.Task) {
+func runTask(r *Runner, t *prd.Task, auto bool) {
 	fmt.Printf("Task #%d: %s\n", t.ID, t.Title)
 	r.Store.Update(t.ID, prd.StatusInProgress, "", nil)
 	_ = r.Store.Save()
@@ -254,8 +254,12 @@ func runTask(r *Runner, t *prd.Task) {
 		for _, c := range changes {
 			fmt.Printf("FILE: %s ACTION: %s\n", c.Path, c.Action)
 		}
-		fmt.Print("Terapkan perubahan? [y/N]: ")
-		if readYes() {
+		applyChanges := auto
+		if !auto {
+			fmt.Print("Terapkan perubahan? [y/N]: ")
+			applyChanges = readYes()
+		}
+		if applyChanges {
 			for _, c := range changes {
 				switch c.Action {
 				case "create", "update":
@@ -283,8 +287,12 @@ func runTask(r *Runner, t *prd.Task) {
 		for _, c := range cmds {
 			fmt.Println(" -", c)
 		}
-		fmt.Print("Jalankan commands? [y/N]: ")
-		if readYes() {
+		runCmds := auto
+		if !auto {
+			fmt.Print("Jalankan commands? [y/N]: ")
+			runCmds = readYes()
+		}
+		if runCmds {
 			for _, c := range cmds {
 				out, err := r.Exec.Run(c)
 				fmt.Println(out)
@@ -318,7 +326,7 @@ func runAll(r *Runner) {
 		if t == nil {
 			break
 		}
-		runTask(r, t)
+		runTask(r, t, true)
 	}
 	script := "#!/bin/sh\ngo build -o prd-felino ./cmd/prd-felino\n"
 	if err := r.WS.Write("build.sh", script); err != nil {
