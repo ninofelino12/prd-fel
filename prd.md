@@ -1,4 +1,4 @@
-PRD: FELINO MINI
+PRD: PRD-FELINO
 
 Versi: 1.0
 Status: Ready for Development
@@ -10,7 +10,7 @@ Storage: JSON + Markdown
 
 1. Tujuan
 
-FELINO MINI adalah AI coding agent sederhana yang mampu membaca PRD, membagi pekerjaan menjadi task, mengimplementasikan kode, menjalankan pengujian, dan menyimpan progres.
+PRD-FELINO adalah AI coding agent sederhana yang mampu membaca PRD, membagi pekerjaan menjadi task, mengimplementasikan kode, menjalankan pengujian, dan menyimpan progres.
 
 Prinsip utama: ringan, modular, sederhana, dan mudah dikembangkan.
 
@@ -103,7 +103,7 @@ Command| Fungsi
 
 5. Struktur Direktori
 
-felino-mini/
+prd-felino/
 ├── cmd/
 │   └── felino/
 │       └── main.go
@@ -122,7 +122,7 @@ felino-mini/
 │   │   └── command.go
 │   └── session/
 │       └── progress.go
-├── .felino/
+├── .prd-felino/
 │   └── progress.json
 ├── prd.md
 ├── .env
@@ -217,7 +217,7 @@ Tidak termasuk:
 
 11. Kriteria Selesai
 
-FELINO MINI dinyatakan berhasil apabila:
+PRD-FELINO dinyatakan berhasil apabila:
 
 1. Dapat terkoneksi dengan OpenRouter.
 2. Dapat membaca PRD Markdown.

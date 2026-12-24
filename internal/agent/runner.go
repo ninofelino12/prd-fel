@@ -9,12 +9,12 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/ninofelino12/felino-mini/internal/ai"
-	"github.com/ninofelino12/felino-mini/internal/config"
-	"github.com/ninofelino12/felino-mini/internal/executor"
-	"github.com/ninofelino12/felino-mini/internal/prd"
-	"github.com/ninofelino12/felino-mini/internal/session"
-	"github.com/ninofelino12/felino-mini/internal/workspace"
+	"github.com/ninofelino12/prd-felino/internal/ai"
+	"github.com/ninofelino12/prd-felino/internal/config"
+	"github.com/ninofelino12/prd-felino/internal/executor"
+	"github.com/ninofelino12/prd-felino/internal/prd"
+	"github.com/ninofelino12/prd-felino/internal/session"
+	"github.com/ninofelino12/prd-felino/internal/workspace"
 )
 
 type Runner struct {
@@ -52,7 +52,7 @@ func RunInteractive() {
 		return readYes()
 	})
 	// load store if exists
-	storePath := filepath.Join(mustWd(), ".felino", "tasks.json")
+	storePath := filepath.Join(mustWd(), ".prd-felino", "tasks.json")
 	if st, err := prd.LoadStore(storePath); err == nil {
 		r.Store = st
 		r.Store.Path = storePath
@@ -64,7 +64,7 @@ func RunInteractive() {
 	stdinReader = bufio.NewReader(os.Stdin)
 	reader := stdinReader
 	for {
-		fmt.Print("felino> ")
+		fmt.Print("prd-felino> ")
 		line, err := reader.ReadString('\n')
 		if err != nil {
 			break
@@ -117,7 +117,7 @@ func handleCommand(r *Runner, line string) {
 			return
 		}
 		r.Store.Tasks = tasks
-		r.Store.Path = filepath.Join(mustWd(), ".felino", "tasks.json")
+		r.Store.Path = filepath.Join(mustWd(), ".prd-felino", "tasks.json")
 		_ = r.Store.Save()
 		fmt.Printf("PRD dibaca. %d task dibuat.\n", len(tasks))
 	case "/tasks":

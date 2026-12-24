@@ -1,11 +1,11 @@
-# FELINO MINI
+# PRD-FELINO
 
 AI coding agent berbasis PRD. CLI menggunakan Go.
 
 ## Menjalankan
 
 ```
-go run ./cmd/felino
+go run ./cmd/prd-felino
 ```
 
 ## Konfigurasi

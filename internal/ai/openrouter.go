@@ -51,8 +51,8 @@ func (c *Client) Chat(ctx context.Context, messages []Message, onToken func(stri
 	}
 	req.Header.Set("Authorization", "Bearer "+c.APIKey)
 	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("HTTP-Referer", "https://felino-mini.local")
-	req.Header.Set("X-Title", "FELINO MINI")
+	req.Header.Set("HTTP-Referer", "https://prd-felino.local")
+	req.Header.Set("X-Title", "PRD-FELINO")
 
 	resp, err := c.HTTP.Do(req)
 	if err != nil {

@@ -93,7 +93,7 @@ func (m *Manager) Tree(rel string, depth int) string {
 			name := e.Name()
 			if strings.HasPrefix(name, ".") && name != ".env.example" {
 				// skip hidden except few
-				if name != ".felino" {
+				if name != ".prd-felino" {
 					continue
 				}
 			}

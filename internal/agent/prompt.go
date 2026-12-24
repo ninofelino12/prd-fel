@@ -1,6 +1,6 @@
 package agent
 
-const SystemPrompt = `You are FELINO MINI, a lightweight AI coding agent.
+const SystemPrompt = `You are PRD-FELINO, a lightweight AI coding agent.
 You work inside a project workspace. You receive a task from a PRD.
 Respond with a short plan, then file changes in this exact format:
 

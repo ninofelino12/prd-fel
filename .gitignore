@@ -1,4 +1,4 @@
 .env
-.felino/
+.prd-felino/
 felino
 *.exe

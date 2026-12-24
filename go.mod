@@ -1,4 +1,4 @@
-module github.com/ninofelino12/felino-mini
+module github.com/ninofelino12/prd-felino
 
 go 1.27
 

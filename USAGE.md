@@ -1,4 +1,4 @@
-# Panduan Pemakaian FELINO MINI
+# Panduan Pemakaian PRD-FELINO
 
 ## 1. Persyaratan
 
@@ -10,7 +10,7 @@
 
 ```
 git clone <repo>
-cd felino-mini
+cd prd-felino
 go mod tidy
 ```
 
@@ -35,14 +35,14 @@ API key tidak boleh dibagikan atau dicatat di log.
 ## 4. Menjalankan
 
 ```
-go run ./cmd/felino
+go run ./cmd/prd-felino
 ```
 
 Atau build binary:
 
 ```
-go build -o felino ./cmd/felino
-./felino
+go build -o felino ./cmd/prd-felino
+./prd-felino
 ```
 
 ## 5. Perintah CLI
@@ -74,7 +74,7 @@ go build -o felino ./cmd/felino
 
 ## 8. Melanjutkan Progres
 
-Progres disimpan di `.felino/progress.json` dan task di `.felino/tasks.json`. Setelah aplikasi ditutup, jalankan lagi dan gunakan `/run` untuk melanjutkan.
+Progres disimpan di `.prd-felino/progress.json` dan task di `.prd-felino/tasks.json`. Setelah aplikasi ditutup, jalankan lagi dan gunakan `/run` untuk melanjutkan.
 
 ## 9. Catatan
 

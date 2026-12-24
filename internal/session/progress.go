@@ -26,7 +26,7 @@ type Progress struct {
 }
 
 func LoadProgress(root string) *Progress {
-	p := filepath.Join(root, ".felino", "progress.json")
+	p := filepath.Join(root, ".prd-felino", "progress.json")
 	data, err := os.ReadFile(p)
 	pr := &Progress{Path: p}
 	if err != nil {
