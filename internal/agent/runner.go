@@ -96,7 +96,7 @@ func handleCommand(r *Runner, line string) {
 	cmd := parts[0]
 	switch cmd {
 	case "/help", "help":
-		fmt.Println("Commands: /prd /tasks /run /next /status /model /exit")
+		fmt.Println("Commands: /prd /tasks /run /run all /next /status /model /exit")
 	case "/exit", "exit", "quit":
 		os.Exit(0)
 	case "/prd":
@@ -160,7 +160,11 @@ func handleCommand(r *Runner, line string) {
 			}
 		}
 	case "/run", "/next":
-		runNext(r)
+		if len(parts) > 1 && parts[1] == "all" {
+			runAll(r)
+		} else {
+			runNext(r)
+		}
 	default:
 		// treat as free chat? send to AI
 		if r.Client == nil {
@@ -188,6 +192,10 @@ func runNext(r *Runner) {
 		fmt.Println("Tidak ada task pending. Selesai?")
 		return
 	}
+	runTask(r, t)
+}
+
+func runTask(r *Runner, t *prd.Task) {
 	fmt.Printf("Task #%d: %s\n", t.ID, t.Title)
 	r.Store.Update(t.ID, prd.StatusInProgress, "", nil)
 	_ = r.Store.Save()
@@ -286,6 +294,26 @@ func runNext(r *Runner) {
 		Result: "done",
 	})
 	fmt.Printf("Task #%d selesai.\n", t.ID)
+}
+
+func runAll(r *Runner) {
+	if r.Store == nil || len(r.Store.Tasks) == 0 {
+		fmt.Println("Belum ada task. Jalankan /prd dulu.")
+		return
+	}
+	for {
+		t := r.Store.Next()
+		if t == nil {
+			break
+		}
+		runTask(r, t)
+	}
+	script := "#!/bin/sh\ngo build -o prd-felino ./cmd/prd-felino\n"
+	if err := r.WS.Write("build.sh", script); err != nil {
+		fmt.Println("Gagal membuat build script:", err)
+	} else {
+		fmt.Println("Build script dibuat: build.sh")
+	}
 }
 
 type change struct {
